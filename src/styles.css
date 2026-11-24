@@ -221,6 +221,7 @@
 .education-row .education-years{display:block;margin-top:5px}
 .education-row .education-status{display:block;margin-top:13px;font-size:12px;line-height:1.6;color:#8f8f96}
 .education-row .education-ranking{display:block;margin-top:5px;font-size:12px;line-height:1.6;color:#8f8f96}
+.bristol-rankings a{text-decoration:underline;text-underline-offset:3px}
 @media(max-width:700px){.education-row .education-details{grid-column:2}.home-page footer>p:nth-child(2){display:none}}
 @media(min-width:701px){.education-row{align-items:center}}
 .education-link span{font-size:.65em;color:var(--secondary);vertical-align:middle;transition:color .2s,transform .2s;display:inline-block}.education-link:hover span{color:var(--aqua);transform:translate(2px,-2px)}

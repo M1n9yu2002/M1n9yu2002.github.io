@@ -1,3 +1,10 @@
+export const bristolRankings = [
+  { label: 'TIME 2026 #48', url: 'https://time.com/7358185/top-universities-globally-2026/' },
+  { label: 'QS 2027 #57', url: 'https://www.topuniversities.com/universities/university-bristol' },
+  { label: 'THE 2027 #82', url: 'https://www.timeshighereducation.com/world-university-rankings/university-bristol' }
+];
+export const bristolRankingSummary = bristolRankings.map(({ label }) => label).join(' · ');
+
 // Personal facts and links supplied by the portfolio owner. No inferred project results.
 export const content = {
   name: 'Mingyu Wang',
@@ -127,7 +134,7 @@ export const content = {
     ['Applications & reporting', ['Next.js / TypeScript','Django','Tableau / R Markdown','Solidity / Hardhat']]
   ],
   education: [
-    ['University of Bristol','MSc Financial Technology with Data Science','2025–2026','Dissertation completed · Final results expected November 2026','Global rankings · TIME 2026 #35 · QS 2027 #57 · THE 2026 =#80'],
+    ['University of Bristol','MSc Financial Technology with Data Science','2025–2026','Dissertation completed · Final results expected November 2026',`Global rankings · ${bristolRankingSummary}`],
     ['National Kaohsiung University of Science and Technology','BSc Information Management','2020–2024']
   ]
 };
