@@ -108,7 +108,7 @@ await copyFile(new URL('../src/resume-viewer.js',import.meta.url),new URL('../di
 await mkdir(new URL('../dist/assets/pdfjs/',import.meta.url),{recursive:true});
 for(const file of ['pdf.min.mjs','pdf.worker.min.mjs']) await copyFile(new URL(`../node_modules/pdfjs-dist/build/${file}`,import.meta.url),new URL(`../dist/assets/pdfjs/${file}`,import.meta.url));
 await copyFile(new URL('../node_modules/pdfjs-dist/LICENSE',import.meta.url),new URL('../dist/assets/pdfjs/LICENSE',import.meta.url));
-await copyFile(new URL('../src/Mingyu_Wang_Data_Analyst_CV_2026-11-26.pdf',import.meta.url),new URL('../dist/Mingyu_Wang_Data_Analyst_CV.pdf',import.meta.url));
+await copyFile(new URL('../src/Mingyu_Wang_Data_Analyst_CV_2026-11-26_Distinction_Levels.pdf',import.meta.url),new URL('../dist/Mingyu_Wang_Data_Analyst_CV.pdf',import.meta.url));
 await copyFile(new URL('../src/pages/resume.html',import.meta.url),new URL('../dist/resume.html',import.meta.url));
 await mkdir(new URL('../dist/assets/customer-risk/',import.meta.url),{recursive:true});
 for(const file of ['risk-exposure-fomo.png','selected-cohort-pnl.png']) await copyFile(new URL(`../src/assets/customer-risk/${file}`,import.meta.url),new URL(`../dist/assets/customer-risk/${file}`,import.meta.url));

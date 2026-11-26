@@ -224,9 +224,8 @@
 .academic-highlights{margin-block:18px;max-width:48rem;line-height:1.5;color:var(--secondary)}
 .academic-highlights .academic-highlights-heading{margin-bottom:5px;font-size:14px;font-weight:600;color:var(--white)}
 .academic-highlights dl div{display:flex;justify-content:space-between;gap:12px;padding-block:6px;border-bottom:1px solid var(--line)}
-.academic-highlights dt,.academic-highlights dd,.academic-highlights .academic-highlights-summary{font-size:13px}
-.academic-highlights dd{color:var(--aqua);font-variant-numeric:tabular-nums;white-space:nowrap}
-.academic-highlights .academic-highlights-summary{margin-top:9px}
+.academic-highlights dt,.academic-highlights dd{font-size:13px}
+.academic-highlights dd{color:var(--aqua);white-space:nowrap}
 .bristol-section .academic-highlights{margin-block:32px}
 .bristol-section .academic-highlights .academic-highlights-heading{font-size:18px}
 .bristol-section .academic-highlights dt,.bristol-section .academic-highlights dd{font-size:16px}
