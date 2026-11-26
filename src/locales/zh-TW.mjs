@@ -98,7 +98,7 @@ export function localizeHomeContent(c) {
       ['應用開發與報告', ['Next.js / TypeScript', 'Django', 'Tableau / R Markdown', 'Solidity / Hardhat']]
     ],
     education: [
-      ['布里斯托大學（University of Bristol）', '金融科技與資料科學碩士', c.education[0][2], '論文已完成 · 預計 2026 年 11 月公布最終成績', `全球排名 · ${bristolRankingSummary}`],
+      ['布里斯托大學（University of Bristol）', '金融科技與資料科學碩士', c.education[0][2], `全球排名 · ${bristolRankingSummary}`],
       ['國立高雄科技大學', '資訊管理學士', c.education[1][2]]
     ]
   };

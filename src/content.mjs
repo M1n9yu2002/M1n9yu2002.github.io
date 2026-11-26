@@ -134,7 +134,7 @@ export const content = {
     ['Applications & reporting', ['Next.js / TypeScript','Django','Tableau / R Markdown','Solidity / Hardhat']]
   ],
   education: [
-    ['University of Bristol','MSc Financial Technology with Data Science','2025–2026','Dissertation completed · Final results expected November 2026',`Global rankings · ${bristolRankingSummary}`],
+    ['University of Bristol','MSc Financial Technology with Data Science','2025–2026',`Global rankings · ${bristolRankingSummary}`],
     ['National Kaohsiung University of Science and Technology','BSc Information Management','2020–2024']
   ]
 };

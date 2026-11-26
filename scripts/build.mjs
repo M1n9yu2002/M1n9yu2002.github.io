@@ -5,6 +5,8 @@ import { projectPreviews } from '../src/components/previews.mjs';
 import { projectNavigation } from '../src/components/case-layout.mjs';
 import { customerRiskPage, modellingPage, dissertationPage } from '../src/components/analysis-cases.mjs';
 import { bristolPage } from '../src/components/bristol.mjs';
+import { renderAcademicHighlights } from '../src/components/academic-highlights.mjs';
+import { awardTitle, awardDate, awardDateLabel } from '../src/data/bristol-award.mjs';
 import { nkustPage } from '../src/components/nkust.mjs';
 import { addLanguageSwitch } from '../src/components/language-switch.mjs';
 import { localizeHomeTemplate, localizeHomeContent } from '../src/locales/zh-TW.mjs';
@@ -44,10 +46,22 @@ for(let row=0;row<22;row++){
 }
 const visual=`<svg viewBox="0 0 1280 480" aria-hidden="true" focusable="false">${layers}</svg>`;
 let html=await readFile(new URL('../src/index.html',import.meta.url),'utf8');
+const renderEducation = (entries, locale) => entries.map(([school, degree, years, ranking], index) => {
+ const bristol = index === 0;
+ const zh = locale === 'zh-TW';
+ const href = `${zh ? '/zh/' : './'}${bristol ? 'bristol' : 'nkust'}.html`;
+ return `<div class="education-row"><span class="index">0${index + 1}</span><h3><a class="education-link" href="${href}">${esc(school)} <span aria-hidden="true">↗</span></a></h3>
+<div class="education-details"><p>${esc(degree)}</p>
+<p class="education-years">${esc(years)}</p>${bristol ? `
+<p class="education-status" lang="en">${esc(awardTitle)}</p>
+<p class="education-award-date">${zh ? '授予日期' : 'Awarded'} <time datetime="${awardDate}">${awardDateLabel[locale]}</time></p>
+${renderAcademicHighlights(locale)}` : ''}${ranking ? `
+<p class="education-ranking">${esc(ranking)}</p>` : ''}</div></div>`;
+}).join('');
 const values={
  NAV_RESUME:link('resume','Résumé <span aria-hidden="true">↗</span>','nav-resume'), HERO_RESUME:link('resume','Résumé <span aria-hidden="true">↗</span>'), HERO_VISUAL:visual,
  SKILLS:c.skills.map(([title,items])=>`<div><h3>${esc(title)}</h3><ul>${items.map(s=>`<li>${typeof s==='string'?esc(s):`<p class="skill-label">${esc(s.label)}</p>\n<p class="skill-detail">${esc(s.detail)}</p>`}</li>`).join('')}</ul></div>`).join(''),
- EDUCATION:c.education.map(([school,degree,years,status,ranking],i)=>`<div class="education-row"><span class="index">0${i+1}</span><h3><a class="education-link" href="./${i===0?'bristol':'nkust'}.html">${esc(school)} <span aria-hidden="true">↗</span></a></h3>\n<div class="education-details"><p>${esc(degree)}</p>\n<p class="education-years">${esc(years)}</p>${status?`\n<p class="education-status">${esc(status)}</p>`:''}${ranking?`\n<p class="education-ranking">${esc(ranking)}</p>`:''}</div></div>`).join(''),
+ EDUCATION:renderEducation(c.education, 'en'),
  CONTACT:[['email','Email'],['linkedin','LinkedIn'],['github','GitHub'],['resume','Résumé']].map(([k,l])=>link(k,`${l} <span aria-hidden="true">↗</span>`)).join(''),
  PROJECT_PREVIEWS:projectPreviews(c),
  PROJECT_COUNT:String(c.projects.length+1).padStart(2,'0'),
@@ -75,7 +89,7 @@ const zhValues={
  HERO_RESUME:link('resume','履歷 <span aria-hidden="true">↗</span>'),
  PROJECT_PREVIEWS:projectPreviews(zhContent,'zh-TW'),
  SKILLS:zhContent.skills.map(([title,items])=>`<div><h3>${esc(title)}</h3><ul>${items.map(s=>`<li>${typeof s==='string'?esc(s):`<p class="skill-label">${esc(s.label)}</p>\n<p class="skill-detail">${esc(s.detail)}</p>`}</li>`).join('')}</ul></div>`).join(''),
- EDUCATION:zhContent.education.map(([school,degree,years,status,ranking],i)=>`<div class="education-row"><span class="index">0${i+1}</span><h3><a class="education-link" href="${i===0?'/zh/bristol.html':'/zh/nkust.html'}">${esc(school)} <span aria-hidden="true">↗</span></a></h3>\n<div class="education-details"><p>${esc(degree)}</p>\n<p class="education-years">${esc(years)}</p>${status?`\n<p class="education-status">${esc(status)}</p>`:''}${ranking?`\n<p class="education-ranking">${esc(ranking)}</p>`:''}</div></div>`).join(''),
+ EDUCATION:renderEducation(zhContent.education, 'zh-TW'),
  CONTACT:[['email','Email'],['linkedin','LinkedIn'],['github','GitHub'],['resume','履歷']].map(([k,l])=>link(k,`${l} <span aria-hidden="true">↗</span>`)).join('')
 };
 const zhHtml=homeSeo(interpolate(localizeHomeTemplate(html),zhValues));
@@ -94,7 +108,7 @@ await copyFile(new URL('../src/resume-viewer.js',import.meta.url),new URL('../di
 await mkdir(new URL('../dist/assets/pdfjs/',import.meta.url),{recursive:true});
 for(const file of ['pdf.min.mjs','pdf.worker.min.mjs']) await copyFile(new URL(`../node_modules/pdfjs-dist/build/${file}`,import.meta.url),new URL(`../dist/assets/pdfjs/${file}`,import.meta.url));
 await copyFile(new URL('../node_modules/pdfjs-dist/LICENSE',import.meta.url),new URL('../dist/assets/pdfjs/LICENSE',import.meta.url));
-await copyFile(new URL('../src/Mingyu_Wang_Data_Analyst_CV.pdf',import.meta.url),new URL('../dist/Mingyu_Wang_Data_Analyst_CV.pdf',import.meta.url));
+await copyFile(new URL('../src/Mingyu_Wang_Data_Analyst_CV_2026-11-26.pdf',import.meta.url),new URL('../dist/Mingyu_Wang_Data_Analyst_CV.pdf',import.meta.url));
 await copyFile(new URL('../src/pages/resume.html',import.meta.url),new URL('../dist/resume.html',import.meta.url));
 await mkdir(new URL('../dist/assets/customer-risk/',import.meta.url),{recursive:true});
 for(const file of ['risk-exposure-fomo.png','selected-cohort-pnl.png']) await copyFile(new URL(`../src/assets/customer-risk/${file}`,import.meta.url),new URL(`../dist/assets/customer-risk/${file}`,import.meta.url));
@@ -113,7 +127,7 @@ await writeFile(new URL('../dist/zh/liquidity-shock.html',import.meta.url),addLa
 await writeFile(new URL('../dist/zh/mindpass.html',import.meta.url),addLanguageSwitch(mindpassSeo(localizeMindpassPage(pages.mindpass),'zh-TW'),{currentLocale:'zh-TW',alternateHref:'../mindpass.html'}));
 await writeFile(new URL('../dist/zh/customer-risk.html',import.meta.url),addLanguageSwitch(customerRiskSeo(localizeCustomerRiskPage(pages['customer-risk']),'zh-TW'),{currentLocale:'zh-TW',alternateHref:'../customer-risk.html'}));
 await writeFile(new URL('../dist/zh/modelling-pipeline.html',import.meta.url),addLanguageSwitch(modellingSeo(localizeModellingPage(pages['modelling-pipeline']),'zh-TW'),{currentLocale:'zh-TW',alternateHref:'../modelling-pipeline.html'}));
-await writeFile(new URL('../dist/zh/bristol.html',import.meta.url),addLanguageSwitch(bristolSeo(localizeBristolPage(pages.bristol),'zh-TW'),{currentLocale:'zh-TW',alternateHref:'/bristol.html'}));
+await writeFile(new URL('../dist/zh/bristol.html',import.meta.url),addLanguageSwitch(bristolSeo(localizeBristolPage(bristolPage('zh-TW')),'zh-TW'),{currentLocale:'zh-TW',alternateHref:'/bristol.html'}));
 await writeFile(new URL('../dist/zh/nkust.html',import.meta.url),addLanguageSwitch(nkustSeo(localizeNkustPage(pages.nkust),'zh-TW'),{currentLocale:'zh-TW',alternateHref:'/nkust.html'}));
 await writeFile(new URL('../dist/.nojekyll',import.meta.url),'');
 console.log('Production build complete: dist/ (static, relative asset paths).');
