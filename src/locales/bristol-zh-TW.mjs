@@ -3,7 +3,7 @@
 const copy = [
   ['<html lang="en">', '<html lang="zh-Hant">'],
   ['<title>Mingyu Wang | University of Bristol</title>', '<title>王明宇｜布里斯托大學</title>'],
-  [`<meta name="description" content="Mingyu Wang earned an MSc with Merit in Financial Technology with Data Science at the University of Bristol. His dissertation achieved 75/100.">`, '<meta name="description" content="王明宇於布里斯托大學金融科技與資料科學理學碩士的修課內容與實作經驗，碩士學位獲 Merit 等級，論文 75 分，達 Distinction 水準。">'],
+  [`<meta name="description" content="Mingyu Wang earned an MSc with Merit in Financial Technology with Data Science at the University of Bristol. His dissertation achieved a mark at Distinction level.">`, '<meta name="description" content="王明宇於布里斯托大學金融科技與資料科學理學碩士的修課內容與實作經驗，碩士學位獲 Merit 等級，碩士論文達 Distinction 水準。">'],
   ['./assets/', '../assets/', 3],
   ['class="bristol-page"', 'class="bristol-page locale-zh"'],
   ['Skip to content', '跳至主要內容'],
