@@ -6,7 +6,7 @@ export const awardDateLabel = {
 };
 
 export const academicHighlights = [
-  { title: 'Master’s Dissertation', zh: '碩士論文' },
-  { title: 'Financial Technology Group Project', zh: '金融科技團隊專題' },
-  { title: 'Statistical Computing and Empirical Methods', zh: '統計運算與實證方法' }
+  { title: 'Master’s Dissertation', zh: '碩士論文', mark: 75 },
+  { title: 'Financial Technology Group Project', zh: '金融科技團隊專案', mark: 74 },
+  { title: 'Statistical Computing and Empirical Methods', zh: '統計運算與實證方法', mark: 71 }
 ];

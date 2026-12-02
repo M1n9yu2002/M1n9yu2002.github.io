@@ -8,7 +8,7 @@ export const bristolRankingSummary = bristolRankings.map(({ label }) => label).j
 // Personal facts and links supplied by the portfolio owner. No inferred project results.
 export const content = {
   name: 'Mingyu Wang',
-  links: { email: 'cyruswang2002@hotmail.com', linkedin: 'https://www.linkedin.com/in/mingyu-wang-fintech/', github: 'https://github.com/M1n9yu2002', resume: '/resume.html' },
+  links: { email: 'mingyu.w.2002@gmail.com', linkedin: 'https://www.linkedin.com/in/mingyu-wang-fintech/', github: 'https://github.com/M1n9yu2002', resume: '/resume.html' },
   research: {
     title:'High-Frequency Liquidity Shock Detection and Order-Book Resiliency',
     caseStudy:'./liquidity-shock.html',

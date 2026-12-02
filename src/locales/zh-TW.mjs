@@ -17,7 +17,7 @@ export const homeText = new Map([
   ['<p class="eyebrow reveal ready">MINGYU WANG / <span>DATA ANALYST</span></p>', '<p class="eyebrow reveal ready">王明宇 / <span>DATA ANALYST</span></p>'],
   ['Complex data,', '讓複雜資料'],
   ['made understandable.', '變得清楚可用'],
-  ['MSc Financial Technology with Data Science at the University of Bristol.<br class="desktop-break"> Focused on financial data, risk analytics, statistical modelling and AI-enabled analysis.', '英國布里斯托大學金融科技與資料科學碩士。<br class="desktop-break">專注於金融資料、風險分析、統計建模與 AI 輔助分析。'],
+  ['MSc Financial Technology with Data Science at the University of Bristol.<br class="desktop-break"> Focused on financial data, risk analytics, statistical modelling and AI-enabled analysis.', '英國布里斯托大學金融科技與資料科學理學碩士。<br class="desktop-break">專注於金融資料、風險分析、統計建模與 AI 輔助分析。'],
   ['View selected work', '查看精選作品'],
   ['COMPLEXITY, INTO CLARITY.', '化繁為清晰 / '],
   ['FINANCIAL DATA / ABSTRACT STUDY', '金融資料 / 抽象視覺'],
@@ -98,7 +98,7 @@ export function localizeHomeContent(c) {
       ['應用開發與報告', ['Next.js / TypeScript', 'Django', 'Tableau / R Markdown', 'Solidity / Hardhat']]
     ],
     education: [
-      ['布里斯托大學（University of Bristol）', '金融科技與資料科學碩士', c.education[0][2], `全球排名 · ${bristolRankingSummary}`],
+      ['布里斯托大學（University of Bristol）', '金融科技與資料科學理學碩士', c.education[0][2], `全球排名 · ${bristolRankingSummary}`],
       ['國立高雄科技大學', '資訊管理學士', c.education[1][2]]
     ]
   };

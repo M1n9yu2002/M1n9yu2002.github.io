@@ -76,7 +76,7 @@ const copy = [
   ['>SCOPE</p>', '>研究範圍</p>'],
   ['This is a descriptive study of ten Nasdaq securities over 32 target sessions using XNAS MBP-10 displayed-book data. It does not observe hidden liquidity, individual order identities or queue position; spread and depth shocks are detected separately and are not assumed to represent economically equivalent severity, and follow-up is limited to 120 seconds.', '本研究針對 10 檔 Nasdaq 股票、32 個目標交易日進行描述性分析，使用 XNAS MBP-10 顯示委託簿資料。資料無法觀察隱藏流動性、個別委託單身分或佇列位置；價差與深度衝擊採獨立方式偵測，因此不假設兩者具有經濟上完全相等的衝擊嚴重度。此外，每筆事件的追蹤期間最長為 120 秒。'],
   ['>DISSERTATION RESULT</p>', '>論文成績</p>'],
-  ['Distinction level', '達 Distinction 等級水準'],
+  ['75/100 · Distinction level', '75/100 · 達 Distinction 等級水準'],
   ['aria-label="Project navigation"', 'aria-label="專案導覽"'],
   ['← All Work', '← 所有作品'],
   ['Back to selected projects', '返回精選專案'],

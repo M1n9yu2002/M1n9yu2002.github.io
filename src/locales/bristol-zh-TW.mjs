@@ -3,7 +3,7 @@
 const copy = [
   ['<html lang="en">', '<html lang="zh-Hant">'],
   ['<title>Mingyu Wang | University of Bristol</title>', '<title>王明宇｜布里斯托大學</title>'],
-  [`<meta name="description" content="Mingyu Wang's MSc Financial Technology with Data Science at the University of Bristol, covering financial technology, statistical computing, data analytics, cloud data engineering and applied research.">`, '<meta name="description" content="王明宇於布里斯托大學金融科技與資料科學碩士的修課內容與實作經驗，涵蓋統計運算、資料分析、AWS 資料工程、金融科技與獨立研究。">'],
+  [`<meta name="description" content="Mingyu Wang earned an MSc with Merit in Financial Technology with Data Science at the University of Bristol. His dissertation achieved 75/100.">`, '<meta name="description" content="王明宇於布里斯托大學金融科技與資料科學理學碩士的修課內容與實作經驗，碩士學位獲 Merit 等級，論文 75 分，達 Distinction 水準。">'],
   ['./assets/', '../assets/', 3],
   ['class="bristol-page"', 'class="bristol-page locale-zh"'],
   ['Skip to content', '跳至主要內容'],
@@ -77,7 +77,7 @@ const copy = [
   ['<h2>Degree award.</h2>', '<h2>學位授予</h2>'],
   ['<dt>Classification</dt>', '<dt>學位等級</dt>'],
   ['<dt>Awarded</dt>', '<dt>授予日期</dt>'],
-  ['<dt>Programme</dt><dd>MSc Financial Technology with Data Science</dd>', '<dt>學位</dt><dd>金融科技與資料科學碩士</dd>'],
+  ['<dt>Programme</dt><dd>MSc Financial Technology with Data Science</dd>', '<dt>學位</dt><dd>金融科技與資料科學理學碩士</dd>'],
   ['<dt>Study period</dt>', '<dt>就讀期間</dt>'],
   [' credits', ' 學分', 12],
   ['<footer class="container"><p>Mingyu Wang ©', '<footer class="container"><p>王明宇 ©'],
