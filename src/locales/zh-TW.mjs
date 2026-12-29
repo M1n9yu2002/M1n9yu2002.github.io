@@ -14,7 +14,7 @@ export const homeText = new Map([
   [">Skills</a>",">技能</a>"],
   [">Education</a>",">學歷</a>"],
   [">About</a>",">關於</a>"],
-  ["<p class=\"eyebrow reveal ready\">MINGYU WANG / <span>DATA ANALYST</span></p>","<p class=\"eyebrow reveal ready\">王明宇 / <span>DATA ANALYST</span></p>"],
+  ["<p class=\"eyebrow reveal ready\">MINGYU WANG / <span>DATA ANALYST</span></p>","<p class=\"eyebrow reveal ready\">王明宇 / <span>資料分析師</span></p>"],
   ["Data analysis","資料分析"],
   ["and software projects.","與軟體專案"],
   ["I completed an MSc in Financial Technology with Data Science at the University of Bristol.<br class=\"desktop-break\"> My projects cover market data, risk analysis and analytical software.","我畢業於英國布里斯托大學金融科技與資料科學碩士。<br class=\"desktop-break\">作品涵蓋市場資料、風險分析與分析工具開發。"],
