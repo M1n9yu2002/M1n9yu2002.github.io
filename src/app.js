@@ -341,7 +341,7 @@ if (mindpassSchema) {
   const expanded = !mindpassSchema.classList.contains('is-expanded');
   mindpassSchema.classList.toggle('is-expanded', expanded);
   toggle.setAttribute('aria-expanded', String(expanded));
-  toggle.innerHTML = `${expanded ? (toggle.dataset.collapseLabel || 'Collapse schema') : (toggle.dataset.expandLabel || 'Explore schema detail')} <span aria-hidden="true">${expanded ? '−' : '+'}</span>`;
+  toggle.innerHTML = `${expanded ? (toggle.dataset.collapseLabel || 'Hide schema details') : (toggle.dataset.expandLabel || 'Show schema details')} <span aria-hidden="true">${expanded ? '−' : '+'}</span>`;
   extras.forEach(extra => extra.setAttribute('aria-hidden', String(!expanded)));
   peripherals.forEach(node => node.setAttribute('aria-hidden', String(!expanded)));
   relations.setAttribute('aria-hidden', String(!expanded));

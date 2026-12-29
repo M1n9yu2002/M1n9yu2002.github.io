@@ -60,12 +60,12 @@ ${renderAcademicHighlights(locale)}` : ''}${ranking ? `
 <p class="education-ranking">${esc(ranking)}</p>` : ''}</div></div>`;
 }).join('');
 const values={
- NAV_RESUME:link('resume','Résumé <span aria-hidden="true">↗</span>','nav-resume'), HERO_RESUME:link('resume','Résumé <span aria-hidden="true">↗</span>'), HERO_VISUAL:visual,
+ NAV_RESUME:link('resume','CV <span aria-hidden="true">↗</span>','nav-resume'), HERO_RESUME:link('resume','CV <span aria-hidden="true">↗</span>'), HERO_VISUAL:visual,
  SKILLS:c.skills.map(([title,items])=>`<div><h3>${esc(title)}</h3><ul>${items.map(s=>`<li>${typeof s==='string'?esc(s):`<p class="skill-label">${esc(s.label)}</p>\n<p class="skill-detail">${esc(s.detail)}</p>`}</li>`).join('')}</ul></div>`).join(''),
  EDUCATION:renderEducation(c.education, 'en'),
- CONTACT:[['email','Email'],['linkedin','LinkedIn'],['github','GitHub'],['resume','Résumé']].map(([k,l])=>link(k,`${l} <span aria-hidden="true">↗</span>`)).join(''),
+ CONTACT:[['email','Email'],['linkedin','LinkedIn'],['github','GitHub'],['resume','CV']].map(([k,l])=>link(k,`${l} <span aria-hidden="true">↗</span>`)).join(''),
  PROJECT_PREVIEWS:projectPreviews(c),
- PROJECT_COUNT:String(c.projects.length+1).padStart(2,'0'),
+ PROJECT_COUNT:String(c.projects.length+1),
  marketStatesShort:esc((scale.marketStates/1e6).toFixed(2)+'M'),
  shockRecordsShort:esc((scale.shockRecords/1e3).toFixed(1)+'K'),
  recoveryRowsShort:esc((scale.recoveryRows/1e6).toFixed(2)+'M'),
@@ -87,12 +87,12 @@ const modellingSeo = (markup, locale) => markup.replace('</head>', `<link rel="c
 const zhContent=localizeHomeContent(c);
 const zhValues={
  ...values,
- NAV_RESUME:link('resume','履歷 <span aria-hidden="true">↗</span>','nav-resume'),
+ NAV_RESUME:link('resume','英文履歷 <span aria-hidden="true">↗</span>','nav-resume'),
  HERO_RESUME:link('resume','履歷 <span aria-hidden="true">↗</span>'),
  PROJECT_PREVIEWS:projectPreviews(zhContent,'zh-TW'),
  SKILLS:zhContent.skills.map(([title,items])=>`<div><h3>${esc(title)}</h3><ul>${items.map(s=>`<li>${typeof s==='string'?esc(s):`<p class="skill-label">${esc(s.label)}</p>\n<p class="skill-detail">${esc(s.detail)}</p>`}</li>`).join('')}</ul></div>`).join(''),
  EDUCATION:renderEducation(zhContent.education, 'zh-TW'),
- CONTACT:[['email','Email'],['linkedin','LinkedIn'],['github','GitHub'],['resume','履歷']].map(([k,l])=>link(k,`${l} <span aria-hidden="true">↗</span>`)).join('')
+ CONTACT:[['email','Email'],['linkedin','LinkedIn'],['github','GitHub'],['resume','英文履歷']].map(([k,l])=>link(k,`${l} <span aria-hidden="true">↗</span>`)).join('')
 };
 const zhHtml=homeSeo(interpolate(localizeHomeTemplate(html),zhValues));
 html=homeSeo(interpolate(html));

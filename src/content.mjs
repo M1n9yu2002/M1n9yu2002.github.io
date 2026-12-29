@@ -38,7 +38,7 @@ export const content = {
       description: 'An analytics platform I am building to connect merchant performance, customer behaviour and operational outcomes.',
       summary: 'An end-to-end marketplace analytics workspace, from reproducible ingestion and warehouse modelling to merchant, customer and operational analysis.',
       previewEvidence: [['99,441', 'historical source orders'], ['98,199', 'eligible orders'], ['3,053', 'active merchants']],
-      previewInsight: 'Phase 2.1 completed · In active development',
+      previewInsight: 'Phase 2.1 completed',
       previewInsightNote: 'Next milestone: Phase 3 — Business Intelligence & Decision Support.',
       previewContribution: 'Independent project · Merchant Intelligence & Analytics',
       previewTechnologies: ['Python', 'SQL', 'PostgreSQL', 'FastAPI', 'React', 'TypeScript'],
@@ -54,12 +54,12 @@ export const content = {
         ['Funding Logic','subsidy & refund state'],
         ['Escrow Settlement','verifiable settlement records']
       ],
-      previewInsight:'Session and funding records linked to settlement execution.',
+
       previewInsightNote:'PostgreSQL functions and triggers track subsidy and refund accounting; on-chain events update the Supabase session mirror.',
       previewContribution:'Four-person group MVP · Led technical implementation, integration and Sepolia validation',
       previewTechnologies:['PostgreSQL / Supabase','TypeScript','Next.js','Solidity','Hardhat','Wagmi / viem'],
       period:'Mar 2026 – May 2026', context:'University of Bristol',
-      description:'A hybrid FinTech MVP combining smart-contract escrow with application-level coordination to manage payment, subsidy funding and settlement across an online counselling workflow.',
+      description:'A university MVP combining Solidity escrow with Next.js and Supabase to manage funding and settlement for online counselling appointments.',
       heroTechnologies:['Next.js','TypeScript','Solidity','Hardhat','Wagmi / viem','Supabase','Sepolia'],
       architectureTechnologies:['Next.js / React / TypeScript','Solidity','Hardhat / OpenZeppelin','Wagmi / viem','Supabase','Sepolia'],
       prototypeUrl:'https://mindpass-ftgp-group19.vercel.app/',
@@ -74,18 +74,17 @@ export const content = {
         ['Split funding','Patient-paid and sponsor-funded portions can coexist within one session.'],
         ['Outcome-aware settlement','Completion, timeout and no-show paths can produce different settlement outcomes.']
       ],
-      architectureSummary:'Settlement-critical rules and balances live on-chain, while user workflows, dashboards, records and realtime coordination remain in the application layer.',
-      architectureNote:'The smart contract is the authoritative settlement layer. Next.js and Supabase support operational state and user-facing workflows, while contract events and transaction receipts connect on-chain outcomes with the application.',
+      architectureSummary:'The Solidity contract controls settlement rules and balances. Next.js provides the interface, while Supabase stores operational records.',
+      architectureNote:'Contract events and transaction receipts link on-chain settlement to the Supabase session mirror.',
       dataModelIntro:'MindPass uses a relational application model to coordinate users, sessions, communication, support workflows and settlement-related state around the on-chain escrow lifecycle.',
-      dataModelNote:'The database coordinates application state; it is not the financial source of truth. Settlement-critical outcomes remain governed by the smart contract, while Supabase maintains the operational representation used by the application.',
-      contributionIntro:'MindPass was developed as a four-person university project. I led much of the technical implementation and final integration of the MVP, while also coordinating technical decisions and consolidating the final implementation evidence.',
+      dataModelNote:'Supabase coordinates application state; the smart contract remains the settlement source of truth.',
+      contributionIntro:'I led much of the technical implementation and final integration, coordinated technical decisions and assembled the validation evidence.',
       contributions:[
         ['Build','Implemented core Next.js application flows, wallet entry, role-aware dashboards and session-state behaviour.'],
         ['Integrate','Connected frontend actions to the Solidity escrow lifecycle through Wagmi / viem and linked contract outcomes with Supabase-backed application state.'],
         ['Validate','Debugged inconsistencies across frontend state, Supabase records, wallet transactions and smart-contract outcomes, then led deployed end-to-end validation on Sepolia.']
       ],
-      contributionNote:'I also coordinated much of the technical discussion, consolidated the technical sections of the final report, corrected implementation overclaims and aligned the written submission with the behaviour of the delivered MVP.',
-      contributionDisclaimer:'Four-person group project · contribution statements reflect the documented technical implementation, integration and final project delivery recorded in the submitted evidence.',
+      contributionNote:'I also coordinated technical discussions and consolidated the implementation and validation sections of the final report.',
       validationLayers:[
         ['Hardhat','Selected smart-contract behaviours and settlement rules.'],
         ['Sepolia','Deployed end-to-end settlement scenarios using testnet transactions.'],
@@ -93,9 +92,8 @@ export const content = {
       ],
       validationScenarios:'Tested scenarios included successful completion, mixed-funded no-show, patient no-show, therapist rejection and payment timeout.',
       scopeParagraphs:[
-        'MindPass demonstrates the settlement architecture rather than a production-ready decentralised healthcare system.',
-        'Timeout and no-show resolution still require an explicit trigger. Off-chain mirror state can diverge if synchronisation fails. Therapist verification remains application-level, while encrypted clinical records, decentralised identity and secure messaging sit outside the implemented scope.',
-        'These boundaries define the implemented MVP rather than being presented as capabilities the system does not yet provide.'
+                'Timeout and no-show resolution still require an explicit trigger. Off-chain mirror state can diverge if synchronisation fails. Therapist verification remains application-level, while encrypted clinical records, decentralised identity and secure messaging sit outside the implemented scope.',
+
       ]
     },
     { id:'customer-risk', layout:'summary', category:'Risk Analytics / Customer Analytics', title:'Customer Behaviour–Driven Risk Analysis',
@@ -104,7 +102,7 @@ export const content = {
         ['200','most active customers'],
         ['40','target customers for risk review']
       ],
-      previewInsight:'Behavioural signals for focused review.',
+
       previewInsightNote:'Transaction activity became customer-level indicators; PnL was not used to select the cohort.',
       description:'Translated transaction-level trading activity into interpretable customer-level behavioural indicators, then narrowed the 200 most active users to a 40-customer target cohort for focused risk review.',
       previewTechnologies:['R','R Markdown','Risk Analytics','Customer Behaviour'],

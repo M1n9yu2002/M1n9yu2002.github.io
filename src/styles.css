@@ -169,7 +169,7 @@
 .resume-actions{display:flex;gap:28px;flex-wrap:wrap;font-size:13px;white-space:nowrap;padding-bottom:4px}
 .resume-actions span,.resume-controls span[aria-hidden],.resume-fallback span{margin-left:6px}
 .resume-viewer{max-width:900px;margin:34px auto 0}
-.resume-controls{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;column-gap:12px;padding-bottom:18px;color:var(--secondary);font-size:12px}
+.resume-controls{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:12px;padding-bottom:18px;color:var(--secondary);font-size:12px}
 .resume-controls #resume-page-count{justify-self:start;white-space:nowrap}
 .resume-controls .resume-zoom{justify-self:center}
 .resume-controls .resume-download{justify-self:end;white-space:nowrap}
@@ -411,15 +411,15 @@
 .locale-zh.modelling-page .modelling-zh-mobile-break{display:none}
 @media(max-width:700px){.locale-zh.modelling-page .modelling-hero h1{font-size:2.25rem}.locale-zh.modelling-page h2{font-size:2rem}.locale-zh.modelling-page .modelling-subsection h3{font-size:1.9rem}.locale-zh.modelling-page .modelling-zh-mobile-break{display:inline}}
 @media(min-width:701px){
- footer.container{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:baseline}
+ footer.container{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline}
  footer.container>:first-child{justify-self:start}
- footer.container>:nth-child(2){justify-self:center}
+
  footer.container>:last-child{justify-self:end}
 }
 @media(max-width:700px){
  footer.container{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline}
  footer.container>:first-child{justify-self:start}
- footer.container>:nth-child(2){display:none}
+
  footer.container>:last-child{justify-self:end}
 }
 
@@ -445,3 +445,11 @@
 .merchantiq-progress span{color:var(--secondary);font-size:13px}
 .merchantiq-progress p{margin:0}
 @media(max-width:700px){.merchantiq-gallery{grid-template-columns:1fr;gap:28px}.merchantiq-flow{grid-template-columns:1fr}.merchantiq-progress li{grid-template-columns:1fr;gap:8px}}
+
+/* Editorial refinement: retain existing grids, palette, typography and functional outlines. */
+.home-page .section,.case-page .section,.bristol-section,.nkust-section{padding-block:64px}
+footer{border-top:0}
+.detail-list>div,.mindpass-outcomes li,.mindpass-contribution-grid li,.mindpass-validation-grid>div{border-top:0}
+.work-preview-secondary.preview-note-only{grid-template-columns:1fr}
+.project-pagination{padding-block:32px}
+@media(max-width:700px){.home-page .section,.case-page .section,.bristol-section,.nkust-section{padding-block:48px}}

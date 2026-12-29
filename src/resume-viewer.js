@@ -53,7 +53,7 @@ async function renderPage(page, index, width) {
   const viewport = page.getViewport({ scale: width / unscaled.width });
   const sheet = document.createElement('article');
   sheet.className = 'resume-sheet';
-  sheet.setAttribute('aria-label', `Résumé page ${index + 1} of ${pdfPages.length}`);
+  sheet.setAttribute('aria-label', `CV page ${index + 1} of ${pdfPages.length}`);
   sheet.style.width = `${viewport.width}px`;
   sheet.style.height = `${viewport.height}px`;
 
@@ -99,7 +99,7 @@ async function renderPage(page, index, width) {
     anchor.href = annotation.url;
     anchor.target = '_blank';
     anchor.rel = 'noopener noreferrer';
-    anchor.setAttribute('aria-label', `Open link in résumé: ${annotation.url}`);
+    anchor.setAttribute('aria-label', `Open link in CV: ${annotation.url}`);
     anchor.style.left = `${left}px`;
     anchor.style.top = `${top}px`;
     anchor.style.width = `${Math.abs(corners[2] - corners[0])}px`;
@@ -121,7 +121,7 @@ async function renderAll() {
   updateControls();
   pagesElement.setAttribute('aria-busy', 'true');
   status.hidden = false;
-  status.textContent = 'Rendering résumé…';
+  status.textContent = 'Rendering CV…';
   pagesElement.replaceChildren();
   try {
     const width = Math.min(860, stage.clientWidth) * zoomSteps[zoomIndex];
@@ -132,7 +132,7 @@ async function renderAll() {
     stage.scrollLeft = Math.max(0, (pagesElement.scrollWidth - stage.clientWidth) / 2);
     updateActivePage();
   } catch (error) {
-    console.error('Résumé rendering failed:', error);
+    console.error('CV rendering failed:', error);
     status.hidden = true;
     stage.hidden = true;
     controls.hidden = true;
@@ -170,7 +170,7 @@ try {
   pdfPages = await Promise.all(Array.from({ length: document.numPages }, (_, index) => document.getPage(index + 1)));
   await renderAll();
 } catch (error) {
-  console.error('Résumé loading failed:', error);
+  console.error('CV loading failed:', error);
   status.hidden = true;
   stage.hidden = true;
   controls.hidden = true;

@@ -69,8 +69,7 @@ export function renderCaseStudy(p, pagination) {
 
   <section id="product" class="section mindpass-product near-black">
     <div class="container">
-      <p class="eyebrow">PRODUCT</p>
-      <h2>More than<br><span class="muted">a payment button.</span></h2>
+      <h2>Funding and settlement lifecycle.</h2>
       <div class="mindpass-product-copy">${p.productParagraphs.map(copy => `<p>${e(copy)}</p>`).join('')}</div>
       <ol class="mindpass-lifecycle" aria-label="Request to withdrawal lifecycle">${lifecycle}</ol>
       <ul class="mindpass-outcomes">${capabilities}</ul>
@@ -79,8 +78,7 @@ export function renderCaseStudy(p, pagination) {
 
   <section id="architecture" class="section mindpass-architecture">
     <div class="container">
-      <p class="eyebrow">ARCHITECTURE</p>
-      <h2>Settlement on-chain.<br><span class="muted">Coordination off-chain.</span></h2>
+      <h2>On-chain settlement.<br><span class="muted">Off-chain application state.</span></h2>
       <p class="lead">${e(p.architectureSummary)}</p>
       <figure class="mindpass-architecture-map" aria-label="Application, bridge, on-chain settlement and off-chain data layers">
         <div class="mindpass-architecture-layer"><p class="mindpass-layer-label">APPLICATION</p><h3>Next.js application</h3><p>Wallet entry · role-aware workflows · dashboards</p></div>
@@ -95,7 +93,6 @@ export function renderCaseStudy(p, pagination) {
 
   <section id="data-model" class="section mindpass-data-model near-black">
     <div class="container">
-      <p class="eyebrow">APPLICATION DATA MODEL</p>
       <h2>Operational state behind<br><span class="muted">the settlement workflow.</span></h2>
       <p class="lead">${e(p.dataModelIntro)}</p>
       <figure class="mindpass-schema" aria-label="MindPass relational application schema centred on sessions">
@@ -103,7 +100,7 @@ export function renderCaseStudy(p, pagination) {
           <svg class="mindpass-schema-lines" aria-hidden="true" focusable="false"></svg>
           <div class="mindpass-schema-grid">${schemaNodes}</div>
         </div>
-        <figcaption><span>Selected entities and fields from the application schema.</span><button type="button" class="mindpass-schema-toggle" aria-expanded="false" aria-controls="mindpass-schema-relations">Explore schema detail <span aria-hidden="true">+</span></button></figcaption>
+        <figcaption><span>Selected entities and fields from the application schema.</span><button type="button" class="mindpass-schema-toggle" aria-expanded="false" aria-controls="mindpass-schema-relations">Show schema details <span aria-hidden="true">+</span></button></figcaption>
         <div id="mindpass-schema-relations" class="mindpass-schema-relations" aria-hidden="true">
           <p>SCHEMA RELATIONSHIPS</p>
           <ul>${relationshipList}</ul>
@@ -114,18 +111,16 @@ export function renderCaseStudy(p, pagination) {
   </section>
 
   <section id="contribution" class="section mindpass-contribution container">
-    <p class="eyebrow">MY CONTRIBUTION</p>
-    <h2>Led technical implementation<br><span class="muted">and final system integration.</span></h2>
+    <h2>My contribution.</h2>
     <p class="lead">${e(p.contributionIntro)}</p>
     <ul class="mindpass-contribution-grid">${contributions}</ul>
     <p class="mindpass-supporting">${e(p.contributionNote)}</p>
-    <p class="mindpass-small-note">${e(p.contributionDisclaimer)}</p>
+
   </section>
 
   <section id="validation" class="section mindpass-validation near-black">
     <div class="container">
-      <p class="eyebrow">VALIDATION</p>
-      <h2>Verified beyond<br><span class="muted">the interface.</span></h2>
+      <h2>Contract and end-to-end validation.</h2>
       <p class="lead">The final MVP was tested across the contract, blockchain and application layers.</p>
       <div class="mindpass-validation-grid">${validation}</div>
       <p class="mindpass-supporting">${e(p.validationScenarios)}</p>
@@ -133,10 +128,9 @@ export function renderCaseStudy(p, pagination) {
   </section>
 
   <section id="scope" class="section mindpass-scope container">
-    <p class="eyebrow">SCOPE</p>
-    <h2>A working MVP.<br><span class="muted">Not a production platform.</span></h2>
+    <h2>Prototype scope.</h2>
     <div class="mindpass-scope-copy">${p.scopeParagraphs.map(copy => `<p>${e(copy)}</p>`).join('')}</div>
-    <div class="actions project-actions"><a class="primary-link" href="${e(p.prototypeUrl)}">View live prototype ↗</a><a href="${e(p.url)}">Explore the source ↗</a></div>
+    <div class="actions project-actions"><a class="primary-link" href="${e(p.prototypeUrl)}">View live prototype ↗</a><a href="${e(p.url)}">View source code ↗</a></div>
   </section>`;
 
   return casePage({
