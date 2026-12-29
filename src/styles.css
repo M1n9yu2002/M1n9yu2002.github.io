@@ -426,3 +426,22 @@
 /* Shared display type for prominent figures and page titles. */
 .mega-stat,.metric-value,.preview-facts dd,.percentage-grid h3,.bristol-glance dd,.bristol-metrics dd,.bristol-total strong,.nkust-degree,.bristol-degree,.bristol-unit-main h4,.bristol-coursework h5,.work-preview-secondary strong{font-family:var(--font-display)}
 :root:is(:lang(zh-TW),:lang(zh-Hant)){--font-display:"SF Pro TC","PingFang TC",-apple-system,BlinkMacSystemFont,"Noto Sans TC",sans-serif;--font-body:"SF Pro TC","SF Pro Text",-apple-system,BlinkMacSystemFont,"PingFang TC","Noto Sans TC","Microsoft JhengHei","Helvetica Neue",Arial,sans-serif}
+
+/* MerchantIQ uses the existing project hierarchy, palette and reveal behaviour. */
+.project-preview-image{display:block;margin:32px 0;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.project-preview-image img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;object-position:top}
+.merchantiq-page .case-hero h1{font-size:clamp(3rem,9vw,7rem)}
+.merchantiq-page h2{max-width:1000px}
+.merchantiq-gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px;margin-top:40px}
+.merchantiq-gallery figure{margin:0;min-width:0}
+.merchantiq-gallery a{display:block;overflow:hidden;border-radius:16px;border:1px solid var(--line)}
+.merchantiq-gallery img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:top}
+.merchantiq-gallery figcaption,.merchantiq-note{color:var(--secondary);font-size:14px;line-height:1.7;margin-top:16px}
+.merchantiq-note a{color:inherit;text-decoration:underline;text-underline-offset:4px}
+.merchantiq-flow{grid-template-columns:repeat(5,minmax(0,1fr))}
+.merchantiq-flow li{min-width:0;overflow-wrap:anywhere}
+.merchantiq-progress{list-style:none;padding:0;margin:40px 0 56px;border-top:1px solid var(--line)}
+.merchantiq-progress li{display:grid;grid-template-columns:140px minmax(0,1fr);gap:24px;padding:24px 0;border-bottom:1px solid var(--line)}
+.merchantiq-progress span{color:var(--secondary);font-size:13px}
+.merchantiq-progress p{margin:0}
+@media(max-width:700px){.merchantiq-gallery{grid-template-columns:1fr;gap:28px}.merchantiq-flow{grid-template-columns:1fr}.merchantiq-progress li{grid-template-columns:1fr;gap:8px}}

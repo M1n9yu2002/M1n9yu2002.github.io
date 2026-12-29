@@ -1,4 +1,5 @@
 import { mkdir, readFile, writeFile, copyFile } from 'node:fs/promises';
+import { merchantiqPage } from '../src/components/merchantiq.mjs';
 import { content as c } from '../src/content.mjs';
 import { escapeHTML as esc, renderCaseStudy } from '../src/components/projects.mjs';
 import { projectPreviews } from '../src/components/previews.mjs';
@@ -75,6 +76,7 @@ const values={
 };
 const interpolate = (text, replacements=values) => text.replace(/\{\{(\w+)\}\}/g,(_,k)=>{if(!(k in replacements)) throw Error(`Unknown token ${k}`);return replacements[k]});
 const siteUrl='https://m1n9yu2002.github.io';
+const merchantiqSeo=(markup,locale)=>markup.replace('</head>',`<link rel="canonical" href="${siteUrl}${locale==='zh-TW'?'/zh/merchantiq.html':'/merchantiq.html'}"><link rel="alternate" hreflang="en" href="${siteUrl}/merchantiq.html"><link rel="alternate" hreflang="zh-TW" href="${siteUrl}/zh/merchantiq.html"></head>`);
 const homeSeo = markup => markup.replace('</head>', `<link rel="canonical" href="${siteUrl}${markup.includes('<html lang="zh-Hant">')?'/zh/':'/'}"><link rel="alternate" hreflang="en" href="${siteUrl}/"><link rel="alternate" hreflang="zh-TW" href="${siteUrl}/zh/"></head>`);
 const bristolSeo = (markup, locale) => markup.replace('</head>', `<link rel="canonical" href="${siteUrl}${locale==='zh-TW'?'/zh/bristol.html':'/bristol.html'}"><link rel="alternate" hreflang="en" href="${siteUrl}/bristol.html"><link rel="alternate" hreflang="zh-TW" href="${siteUrl}/zh/bristol.html"></head>`);
 const nkustSeo = (markup, locale) => markup.replace('</head>', `<link rel="canonical" href="${siteUrl}${locale==='zh-TW'?'/zh/nkust.html':'/nkust.html'}"><link rel="alternate" hreflang="en" href="${siteUrl}/nkust.html"><link rel="alternate" hreflang="zh-TW" href="${siteUrl}/zh/nkust.html"></head>`);
@@ -95,7 +97,7 @@ const zhValues={
 const zhHtml=homeSeo(interpolate(localizeHomeTemplate(html),zhValues));
 html=homeSeo(interpolate(html));
 // Matching destinations are enabled only after the corresponding page exists.
-const localizedPages = {'index.html': {zh:'/zh/'}, 'bristol.html': {zh:'/zh/bristol.html'}, 'nkust.html': {zh:'/zh/nkust.html'}, 'liquidity-shock.html': {zh:'zh/liquidity-shock.html'}, 'mindpass.html': {zh:'zh/mindpass.html'}, 'customer-risk.html': {zh:'zh/customer-risk.html'}, 'modelling-pipeline.html': {zh:'zh/modelling-pipeline.html'}};
+const localizedPages = {'merchantiq.html':{zh:'/zh/merchantiq.html'},'index.html': {zh:'/zh/'}, 'bristol.html': {zh:'/zh/bristol.html'}, 'nkust.html': {zh:'/zh/nkust.html'}, 'liquidity-shock.html': {zh:'zh/liquidity-shock.html'}, 'mindpass.html': {zh:'zh/mindpass.html'}, 'customer-risk.html': {zh:'zh/customer-risk.html'}, 'modelling-pipeline.html': {zh:'zh/modelling-pipeline.html'}};
 const withLanguageSwitch = (filename, markup) => addLanguageSwitch(markup, {
  currentLocale: 'en', alternateHref: localizedPages[filename]?.zh ?? null
 });
@@ -112,10 +114,11 @@ await copyFile(new URL('../src/Mingyu_Wang_Data_Analyst_CV_2026-12-02.pdf',impor
 await copyFile(new URL('../src/pages/resume.html',import.meta.url),new URL('../dist/resume.html',import.meta.url));
 await mkdir(new URL('../dist/assets/customer-risk/',import.meta.url),{recursive:true});
 for(const file of ['risk-exposure-fomo.png','selected-cohort-pnl.png']) await copyFile(new URL(`../src/assets/customer-risk/${file}`,import.meta.url),new URL(`../dist/assets/customer-risk/${file}`,import.meta.url));
-const allProjects=[{id:'liquidity-shock',...c.research},...c.projects];
+const allProjects=[{id:'liquidity-shock',...c.research},...c.projects.filter(p=>p.id!=='merchantiq'),c.projects.find(p=>p.id==='merchantiq')];
 const pagination=id=>projectNavigation(id,allProjects);
 const existingResearch=interpolate(await readFile(new URL('../src/pages/liquidity-shock.html',import.meta.url),'utf8'));
 const pages={
+ merchantiq:merchantiqSeo(merchantiqPage(c.projects.find(p=>p.id==='merchantiq'),pagination('merchantiq')),'en'),
  'liquidity-shock':dissertationPage(c.research,existingResearch,pagination('liquidity-shock')),
  mindpass:renderCaseStudy(c.projects.find(p=>p.id==='mindpass'),pagination('mindpass')),
  'customer-risk':customerRiskPage(c.projects.find(p=>p.id==='customer-risk'),pagination('customer-risk'),riskFigures),
@@ -131,3 +134,7 @@ await writeFile(new URL('../dist/zh/bristol.html',import.meta.url),addLanguageSw
 await writeFile(new URL('../dist/zh/nkust.html',import.meta.url),addLanguageSwitch(nkustSeo(localizeNkustPage(pages.nkust),'zh-TW'),{currentLocale:'zh-TW',alternateHref:'/nkust.html'}));
 await writeFile(new URL('../dist/.nojekyll',import.meta.url),'');
 console.log('Production build complete: dist/ (static, relative asset paths).');
+
+await writeFile(new URL('../dist/zh/merchantiq.html',import.meta.url),addLanguageSwitch(merchantiqSeo(merchantiqPage(c.projects.find(p=>p.id==='merchantiq'),pagination('merchantiq'),'zh-TW'),'zh-TW'),{currentLocale:'zh-TW',alternateHref:'/merchantiq.html'}));
+await mkdir(new URL('../dist/assets/merchantiq/',import.meta.url),{recursive:true});
+for(const file of ['overview','merchant-detail','retention','data-quality','dark','mobile']) await copyFile(new URL(`../src/assets/merchantiq/${file}.webp`,import.meta.url),new URL(`../dist/assets/merchantiq/${file}.webp`,import.meta.url));

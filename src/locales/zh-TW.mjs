@@ -55,6 +55,16 @@ export function localizeHomeTemplate(template) {
 
 export function localizeHomeContent(c) {
   const previews = {
+    merchantiq: {
+      caseStudy: 'merchantiq.html', category: '資料產品 / 獨立專案',
+      status: '持續開發中', type: '獨立專案',
+      summary: '從可重現的資料匯入、資料倉儲建模，到商家、顧客與履約分析的完整電商資料產品。',
+      previewEvidence: [['99,441', '筆歷史來源訂單'], ['98,199', '筆有效訂單'], ['3,053', '家活躍商家']],
+      previewInsight: 'Phase 2.1 已完成 · 持續開發中',
+      previewInsightNote: '下一個里程碑：Phase 3 — 商業智慧與決策支援。',
+      previewContribution: '獨立專案 · Merchant Intelligence & Analytics',
+      previewImageAlt: 'MerchantIQ 營運總覽：以 Olist 實際資料呈現商品交易總額、每日表現與重點洞察。'
+    },
     mindpass: {
       caseStudy: 'mindpass.html',
       category: 'FinTech / 可程式化託管 · 四人團隊 MVP',
