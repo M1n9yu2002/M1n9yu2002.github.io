@@ -24,7 +24,7 @@ const en = {
   capabilityNote: 'Daily, weekly and monthly aggregation; English and Traditional Chinese; light/dark appearances; responsive desktop and mobile workflows.',
   architectureLabel: 'ARCHITECTURE', architectureTitle: 'Technical architecture.',
   stages: ['Olist source CSVs', 'Python / Polars ingestion', 'PostgreSQL / SQL warehouse', 'FastAPI read-only API', 'React / TypeScript interface'],
-  architectureNote: 'Docker Compose connects the database, ingestion, API and frontend. The backend defines analytical grains and business measures; the interface presents results for the same selected scope.',
+  architectureNote: 'Docker Compose runs the local stack. The public demo serves React from Vercel’s CDN and FastAPI from a Singapore function connected to Neon Free PostgreSQL. Ingestion stays local, and both environments use the same analytical models and definitions.',
   engineeringLabel: 'ANALYTICS ENGINEERING', engineeringTitle: 'Data engineering and quality.',
   engineering: [
     ['Explicit grains', 'Separate order, item and merchant-order facts. Payments and reviews are aggregated to order grain before joins, preventing one-to-many inflation.'],
@@ -36,8 +36,9 @@ const en = {
   sourceNote: 'Purchases span September 2016–October 2018, with sparse late-period coverage. Eligible orders exclude cancelled and unavailable orders; merchandise GMV excludes freight.',
   progressLabel: 'DEVELOPMENT', progressTitle: 'Development progress.', completed: 'Completed', next: 'Next milestone',
   milestones: ['Phase 1 — Data Engineering & Analytical Foundations', 'Phase 2 — Product Design & Interactive Workspace', 'Phase 2.1 — MerchantIQ Branding, Internationalisation & Interactive Analytics'],
+  inProgress: 'In progress', currentMilestone: 'Phase 2.2 — Public demo and release integration',
   nextMilestone: 'Phase 3 — Business Intelligence & Decision Support',
-  plannedTitle: 'Planned development', planned: 'Merchant segmentation, GMV movement decomposition, geographic and category-level analytics, richer drill-down workflows, AI-assisted analytical exploration and public application deployment.',
+  plannedTitle: 'Planned development', planned: 'Merchant segmentation, GMV movement decomposition, geographic and category-level analytics, richer drill-down workflows and AI-assisted analytical exploration.',
   source: 'Olist ecommerce dataset', credit: 'Data-bearing views are derived from the Olist dataset and attributed under CC BY-NC-SA 4.0.'
 };
 export function merchantiqPage(project, pagination, locale='en') {
@@ -50,14 +51,14 @@ export function merchantiqPage(project, pagination, locale='en') {
     <p class="case-subtitle">${e(t.subtitle)}</p><p class="project-context">${e(t.status)}</p>
     ${t.intro.map(copy=>`<p class="lead">${e(copy)}</p>`).join('')}
     <p class="tech-line">${project.previewTechnologies.map(e).join(' · ')}</p>
-    <div class="actions project-actions"><a class="primary-link" href="${e(project.url)}">${e(t.github)} ↗</a><a href="${locale==='zh-TW'?'/zh/':'/'}#work">← ${e(t.allWork)}</a></div>
+    <div class="actions project-actions"><a class="primary-link" href="${e(project.url)}">${e(t.github)} ↗</a>${project.demoUrl?`<a href="${e(project.demoUrl)}">${locale==='zh-TW'?'線上展示':'Live demo'} ↗</a>`:''}<a href="${locale==='zh-TW'?'/zh/':'/'}#work">← ${e(t.allWork)}</a></div>
   </section>
   <section id="motivation" class="section near-black"><div class="container"><h2>${e(t.motivationTitle)}</h2><p class="lead">${e(t.motivation)}</p></div></section>
   <section id="product" class="section container"><h2>${e(t.productTitle)}</h2><p class="merchantiq-note">${e(t.imageNote)}</p><div class="merchantiq-gallery">${gallery}</div><p class="merchantiq-note"><a href="https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce">${e(t.source)}</a> · <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a><br>${e(t.credit)}</p></section>
   <section id="capabilities" class="section near-black"><div class="container"><h2>${e(t.capabilityTitle)}</h2>${detailList(t.capabilities)}<p class="merchantiq-note">${e(t.capabilityNote)}</p></div></section>
   <section id="architecture" class="section container"><h2>${e(t.architectureTitle)}</h2><ol class="process-line merchantiq-flow">${t.stages.map(stage=>`<li>${e(stage)}</li>`).join('')}</ol><p class="lead">${e(t.architectureNote)}</p></section>
   <section id="engineering" class="section near-black"><div class="container"><h2>${e(t.engineeringTitle)}</h2>${detailList(t.engineering)}<p class="tech-line">${e(t.sourceCounts)}</p><p class="tech-line">${e(t.eligibleCounts)}</p><p class="merchantiq-note">${e(t.sourceNote)}</p></div></section>
-  <section id="development" class="section container"><h2>${e(t.progressTitle)}</h2><p class="project-context">${e(t.status)}</p><ol class="merchantiq-progress">${t.milestones.map(text=>`<li><span>${e(t.completed)}</span><p>${e(text)}</p></li>`).join('')}<li><span>${e(t.next)}</span><p>${e(t.nextMilestone)}</p></li></ol><h3>${e(t.plannedTitle)}</h3><p class="lead">${e(t.planned)}</p><div class="actions project-actions"><a class="primary-link" href="${e(project.url)}">${e(t.github)} ↗</a></div></section>`;
+  <section id="development" class="section container"><h2>${e(t.progressTitle)}</h2><p class="project-context">${e(t.status)}</p><ol class="merchantiq-progress">${t.milestones.map(text=>`<li><span>${e(t.completed)}</span><p>${e(text)}</p></li>`).join('')}${t.currentMilestone?`<li><span>${e(t.inProgress)}</span><p>${e(t.currentMilestone)}</p></li>`:''}<li><span>${e(t.next)}</span><p>${e(t.nextMilestone)}</p></li></ol><h3>${e(t.plannedTitle)}</h3><p class="lead">${e(t.planned)}</p><div class="actions project-actions"><a class="primary-link" href="${e(project.url)}">${e(t.github)} ↗</a>${project.demoUrl?`<a href="${e(project.demoUrl)}">${locale==='zh-TW'?'線上展示':'Live demo'} ↗</a>`:''}</div></section>`;
   const html=casePage({title:'MerchantIQ',description:t.description,nav:[['overview',locale==='zh-TW'?'概覽':'Overview'],['product',locale==='zh-TW'?'產品介面':'Product'],['architecture',locale==='zh-TW'?'技術架構':'Architecture'],['development',locale==='zh-TW'?'開發進度':'Development']],body,pagination,pageClass:'merchantiq-page'});
   return locale==='zh-TW'?localizeMerchantIQShell(html):html;
 }

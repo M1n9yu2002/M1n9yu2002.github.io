@@ -21,7 +21,7 @@ export const merchantiqZh = {
   capabilityNote: '支援日、週、月聚合、中英文切換、深淺色外觀，以及桌面與手機操作。',
   architectureLabel: '技術架構', architectureTitle: '技術架構',
   stages: ['Olist 來源 CSV', 'Python / Polars 匯入', 'PostgreSQL / SQL 資料倉儲', 'FastAPI 唯讀 API', 'React / TypeScript 介面'],
-  architectureNote: 'Docker Compose 串連資料庫、匯入程序、API 與前端；資料粒度與商業指標由後端定義，前端呈現相同範圍下的結果。',
+  architectureNote: '本機環境由 Docker Compose 執行。公開展示使用 Vercel CDN 提供 React 介面，FastAPI 則在新加坡執行並連接 Neon Free PostgreSQL。資料匯入留在本機，兩種環境沿用相同的分析模型與指標定義。',
   engineeringLabel: '分析工程', engineeringTitle: '資料工程與品質',
   engineering: [
     ['明確的資料粒度', '分開建置訂單、訂單項目與商家－訂單事實表；付款與評價先彙整至訂單粒度，再進行關聯，避免一對多重複加總。'],
@@ -31,11 +31,12 @@ export const merchantiqZh = {
   sourceCounts: '9 個來源 CSV · 99,441 筆來源訂單 · 112,650 筆訂單項目',
   eligibleCounts: '98,199 筆有效訂單 · 3,053 家活躍商家 · BRL 13,494,400.74 商品交易總額',
   sourceNote: '交易紀錄涵蓋 2016 年 9 月至 2018 年 10 月，尾端資料較稀疏。有效訂單排除已取消與無法供貨訂單，商品交易總額不含運費。',
-  progressLabel: '開發進度', progressTitle: 'Phase 2.1 已完成，持續開發中',
+  progressLabel: '開發進度', progressTitle: '開發進度',
   completed: '已完成', next: '下一個里程碑',
+  inProgress: '進行中', currentMilestone: 'Phase 2.2 — 公開展示與發布流程',
   milestones: ['Phase 1 — 資料工程與分析基礎', 'Phase 2 — 產品設計與互動工作環境', 'Phase 2.1 — MerchantIQ 品牌、國際化與互動分析'],
   nextMilestone: 'Phase 3 — 商業智慧與決策支援',
-  plannedTitle: '後續開發方向', planned: '商家分群、商品交易總額變動拆解、地理與商品類別分析、更完整的明細追查、AI 輔助分析，以及公開應用程式部署。',
+  plannedTitle: '後續開發方向', planned: '商家分群、商品交易總額變動拆解、地理與商品類別分析、更完整的明細追查，以及 AI 輔助分析。',
   source: 'Olist 電商資料集', credit: '以上資料畫面衍生自 Olist 資料集，依 CC BY-NC-SA 4.0 授權標示來源。'
 };
 

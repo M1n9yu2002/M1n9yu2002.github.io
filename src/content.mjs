@@ -38,13 +38,14 @@ export const content = {
       description: 'An analytics platform I am building to connect merchant performance, customer behaviour and operational outcomes.',
       summary: 'An end-to-end marketplace analytics workspace, from reproducible ingestion and warehouse modelling to merchant, customer and operational analysis.',
       previewEvidence: [['99,441', 'historical source orders'], ['98,199', 'eligible orders'], ['3,053', 'active merchants']],
-      previewInsight: 'Phase 2.1 completed',
-      previewInsightNote: 'Next milestone: Phase 3 — Business Intelligence & Decision Support.',
+      previewInsight: 'Public demo available',
+      previewInsightNote: 'Phase 2.1 completed; Phase 2.2 release integration in progress.',
       previewContribution: 'Independent project · Merchant Intelligence & Analytics',
       previewTechnologies: ['Python', 'SQL', 'PostgreSQL', 'FastAPI', 'React', 'TypeScript'],
       previewImage: '/assets/merchantiq/overview.webp',
       previewImageAlt: 'MerchantIQ executive overview showing real Olist performance, daily GMV and key insights.',
-      caseStudy: './merchantiq.html', url: 'https://github.com/M1n9yu2002/MerchantIQ'
+      caseStudy: './merchantiq.html', url: 'https://github.com/M1n9yu2002/MerchantIQ',
+      demoUrl: 'https://merchantiq-two.vercel.app'
     },
     {
       id:'mindpass', layout:'escrow', category:'FinTech / Programmable Escrow · Team MVP', title:'MindPass FinTech Escrow DApp',
